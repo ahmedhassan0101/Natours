@@ -1,0 +1,124 @@
+{
+  // ESLint configuration for TypeScript + Node.js + Express
+  "env": {
+    "node": true, // Enable Node.js global variables
+    "es2022": true // Enable ES2022 features
+  },
+  "parser": "@typescript-eslint/parser", // Use TypeScript parser
+  "parserOptions": {
+    "ecmaVersion": 2022, // Modern JavaScript
+    "sourceType": "module", // ESM modules
+    "project": "./tsconfig.json" // TypeScript project config
+  },
+  "extends": [
+    "eslint:recommended", // ESLint recommended rules
+    "plugin:@typescript-eslint/recommended", // TypeScript recommended rules
+    "plugin:import/recommended", // Import/export best practices
+    "plugin:import/typescript", // TypeScript import rules
+    "prettier" // Disable rules that conflict with Prettier (MUST BE LAST)
+  ],
+  "plugins": [
+    "@typescript-eslint", // TypeScript plugin
+    "prettier", // Prettier plugin
+    "import" // Import plugin
+  ],
+
+  "rules": {
+    // ============================================
+    // Prettier Integration
+    // ============================================
+    "prettier/prettier": "error", // Show Prettier errors as ESLint errors
+
+    // ============================================
+    // Console & Debugging
+    // ============================================
+    "no-console": "warn", // Warn on console.log (not error, for development)
+
+    // ============================================
+    // TypeScript Specific
+    // ============================================
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_|req|res|next|err", // Ignore unused: _var, req, res, next, err
+        "varsIgnorePattern": "^_" // Ignore unused variables starting with _
+      }
+    ],
+    "@typescript-eslint/no-explicit-any": "warn", // Warn on 'any' type (not error)
+    "@typescript-eslint/explicit-function-return-type": "off", // Don't force return types (TypeScript infers them)
+    "@typescript-eslint/explicit-module-boundary-types": "off", // Don't force return types on exports
+
+    // ============================================
+    // Import/Export Rules
+    // ============================================
+    "import/order": [
+      "error",
+      {
+        "groups": [
+          "builtin", // Node.js built-in modules (fs, path)
+          "external", // npm packages (express, dotenv)
+          "internal", // Your own modules
+          "parent", // ../
+          "sibling", // ./
+          "index" // ./index
+        ],
+        "newlines-between": "always", // Empty line between groups
+        "alphabetize": {
+          "order": "asc", // Sort alphabetically
+          "caseInsensitive": true
+        }
+      }
+    ],
+    "import/no-unresolved": "off", // TypeScript handles this better
+    "import/extensions": [
+      "error",
+      "ignorePackages",
+      {
+        "ts": "never", // Don't require .ts in imports
+        "js": "always" // Require .js for ESM (important!)
+      }
+    ],
+
+    // ============================================
+    // Code Quality
+    // ============================================
+    "no-param-reassign": [
+      "error",
+      {
+        "props": true,
+        "ignorePropertyModificationsFor": ["req", "res"] // Allow: req.user = ...
+      }
+    ],
+    "prefer-const": "error", // Use const when variable is not reassigned
+    "no-var": "error", // No 'var', use 'let' or 'const'
+    "object-shorthand": "error", // Prefer { name } over { name: name }
+    "prefer-template": "warn", // Prefer `Hello ${name}` over 'Hello ' + name
+    "prefer-arrow-callback": "warn", // Prefer arrow functions in callbacks
+
+    // ============================================
+    // Best Practices
+    // ============================================
+    "consistent-return": "off", // Allow functions to return in some cases only
+    "no-underscore-dangle": "off", // Allow _privateVar (common in Node.js)
+    "class-methods-use-this": "off", // Allow class methods without 'this'
+    "no-process-exit": "off", // Allow process.exit() in Node.js
+
+    // ============================================
+    // Style (handled by Prettier, but good to have)
+    // ============================================
+    "spaced-comment": ["warn", "always", { "markers": ["/"] }], // Space after // or /*
+    "quotes": ["error", "single", { "avoidEscape": true }], // Use single quotes
+    "semi": ["error", "always"] // Require semicolons
+  },
+  "settings": {
+    "import/resolver": {
+      "typescript": {
+        "alwaysTryTypes": true,
+        "project": "./tsconfig.json"
+      },
+      "node": {
+        "extensions": [".js", ".ts"]
+      }
+    }
+  }
+}
